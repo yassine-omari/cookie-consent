@@ -3,16 +3,22 @@ const closebtn = document.getElementById('close-btn');
 const cookieconsent = document.querySelector('.cookie-consent');
 
 if (!localStorage.getItem('cookiesAccepted')) {
-  cookieconsent.style.display = 'flex';
-} 
-// if u want the pop up once registered in the logcal storage to not show again then u should add a else statement like this
-// else {
-//   cookieconsent.style.display = 'none';
-// }
+
+  setTimeout(() => {
+    cookieconsent.style.display = 'flex';
+
+    setTimeout(() => {
+      cookieconsent.classList.add('show');
+    }, 50);
+  }, 1000);
+} else {
+  cookieconsent.style.display = 'none';
+}
+// if u accept the cookie and u  want to try the pop up again  just clear the localStorage
 
 
 acceptbtn.addEventListener('click', () => {
-    localStorage.setItem('cookiesAccepted', 'true');
+  localStorage.setItem('cookiesAccepted', 'true');
   cookieconsent.classList.add('accepted');
 
   setTimeout(() => {
@@ -23,9 +29,9 @@ acceptbtn.addEventListener('click', () => {
 closebtn.addEventListener('click', () => {
   cookieconsent.classList.add('canceled');
 
-    setTimeout(() => {
-      cookieconsent.style.display = 'none';
-    }, 500);
+  setTimeout(() => {
+    cookieconsent.style.display = 'none';
+  }, 500);
 });
 
 

@@ -13,8 +13,9 @@
     gap: 40px;
     box-shadow: 0 50px 20px rgba(0, 0, 0, 0.2);
     transition: opacity 0.5s, transform 0.5s;
+
     z-index: 1000;
-    opacity: 1;
+    opacity: 0;
 }
 
 h1 {
@@ -48,6 +49,10 @@ h1 {
     right: 30px;
 }
 
+.cookie-consent.show {
+  opacity: 1;
+  transform: translateX(-20%) translateY(0);
+}
 
 .cookie-consent.accepted {
   opacity: 0;
